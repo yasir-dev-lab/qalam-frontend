@@ -1,0 +1,383 @@
+/* ═══════════════════════════════════════════
+   Note Editor Full Page
+   ═══════════════════════════════════════════ */
+.editor-page {
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 2rem 8rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    animation: pageIn var(--duration-normal) var(--ease-out-expo) forwards;
+}
+
+/* ── Header ── */
+.editor-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250, 247, 241, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--duration-fast), background var(--duration-fast);
+    margin: 0 -2rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+/* Show border when scrolled */
+.editor-page-header.scrolled {
+    border-color: var(--border-faint);
+    background: rgba(250, 247, 241, 0.95);
+}
+
+.editor-page-back {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 6px 12px 6px 8px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    transition: all var(--duration-fast);
+}
+
+.editor-page-back:hover {
+    color: var(--accent-primary);
+    background: var(--accent-glow);
+}
+
+.editor-page-back svg {
+    width: 16px;
+    height: 16px;
+}
+
+.editor-page-header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.editor-page-unsaved {
+    font-size: 0.75rem;
+    color: var(--accent-warm);
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.editor-page-unsaved::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-warm);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+.editor-page-hint {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+.editor-page-hint kbd {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    padding: 1px 4px;
+    border: 1px solid var(--border-light);
+    border-radius: 3px;
+    background: var(--parchment-100);
+    color: var(--text-muted);
+    margin: 0 1px;
+}
+
+.editor-page-save-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 20px;
+    border-radius: var(--radius-sm);
+    background: var(--ink-800);
+    color: var(--parchment-100);
+    font-weight: 600;
+    font-size: 0.85rem;
+    font-family: var(--font-display);
+    transition: all var(--duration-fast);
+    letter-spacing: 0.01em;
+}
+
+.editor-page-save-btn:hover:not(:disabled) {
+    background: var(--ink-700);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.editor-page-save-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.editor-page-save-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ── Error bar ── */
+.editor-page-error {
+    padding: 10px 16px;
+    background: #fef2f2;
+    color: #b91c1c;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    border: 1px solid #fecaca;
+}
+
+/* ── Content area ── */
+.editor-page-content {
+    display: flex;
+    flex-direction: column;
+    padding-top: 1rem;
+}
+
+/* Title input — big, borderless, display font */
+.editor-page-title {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--ink-900);
+    border: none;
+    background: transparent;
+    padding: 0;
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    width: 100%;
+}
+
+.editor-page-title:focus {
+    outline: none;
+    box-shadow: none;
+    border-color: transparent;
+}
+
+.editor-page-title::placeholder {
+    color: var(--ink-200);
+    font-style: normal;
+}
+
+/* ── Tags row ── */
+.editor-page-tags {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 0.75rem;
+}
+
+.editor-page-add-tag {
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 0.78rem;
+    color: var(--accent-primary);
+    border: 1px dashed var(--accent-primary);
+    background: transparent;
+    cursor: pointer;
+    transition: all var(--duration-fast);
+    font-weight: 500;
+}
+
+.editor-page-add-tag:hover {
+    background: var(--accent-glow);
+}
+
+.editor-page-add-tag:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Tag picker inline (reuse styles from NoteEditor) */
+.editor-tag-picker-inline {
+    position: relative;
+}
+
+/* ── Divider ── */
+.editor-page-divider {
+    height: 1px;
+    background: var(--border-faint);
+    margin-bottom: 1.25rem;
+}
+
+/* ── Body textarea — auto-grows, borderless, mono font ── */
+.editor-page-body {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text-primary);
+    background: transparent;
+    border: none;
+    padding: 0;
+    min-height: 400px;
+    resize: none;
+    overflow-y: hidden;
+    tab-size: 2;
+    width: 100%;
+}
+
+.editor-page-body:focus {
+    outline: none;
+    box-shadow: none;
+    border-color: transparent;
+}
+
+.editor-page-body::placeholder {
+    color: var(--ink-200);
+    font-style: italic;
+}
+
+/* ── Loading ── */
+.editor-page-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 6rem;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* ── Tag picker dropdown ── */
+.editor-tag-picker-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    min-width: 200px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    padding: 6px;
+    z-index: 10;
+    max-height: 200px;
+    overflow-y: auto;
+    animation: dropIn 0.2s var(--ease-out-expo);
+}
+
+@keyframes dropIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.editor-tag-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 0.88rem;
+    transition: background var(--duration-fast);
+}
+
+.editor-tag-option:hover {
+    background: var(--parchment-100);
+}
+
+.editor-tag-option-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.editor-no-tags {
+    padding: 12px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-style: italic;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+    .editor-page {
+        padding: 0 1rem 8rem;
+    }
+
+    .editor-page-header {
+        margin: 0 -1rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .editor-page-title {
+        font-size: 1.8rem;
+    }
+
+    .editor-page-hint {
+        display: none;
+    }
+
+    .editor-page-body {
+        font-size: 0.9rem;
+    }
+
+    .editor-page-save-btn {
+        padding: 7px 14px;
+        font-size: 0.8rem;
+    }
+
+    .editor-page-header-right {
+        gap: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .editor-page-unsaved {
+        font-size: 0;
+        gap: 0;
+    }
+
+    .editor-page-unsaved::before {
+        width: 8px;
+        height: 8px;
+    }
+
+    .editor-page-back span {
+        display: none;
+    }
+
+    .editor-page-save-btn {
+        padding: 6px 12px;
+    }
+}

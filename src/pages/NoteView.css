@@ -1,0 +1,212 @@
+/* ═══════════════════════════════════════════
+   Note View Page
+   ═══════════════════════════════════════════ */
+.note-view {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 6rem;
+    animation: pageIn var(--duration-normal) var(--ease-out-expo) forwards;
+}
+
+/* Back link */
+.note-view-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    transition: all var(--duration-fast);
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: var(--font-body);
+    padding: 6px 12px 6px 8px;
+    border-radius: var(--radius-sm);
+}
+
+.note-view-back:hover {
+    color: var(--accent-primary);
+    background: var(--accent-glow);
+}
+
+.note-view-back svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Title */
+.note-view-title {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--ink-900);
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+}
+
+/* Meta bar */
+.note-view-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-faint);
+}
+
+.note-view-date {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.note-view-date svg {
+    width: 14px;
+    height: 14px;
+}
+
+.note-view-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* Actions */
+.note-view-actions {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.note-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-light);
+    background: var(--bg-elevated);
+    cursor: pointer;
+    transition: all var(--duration-fast);
+}
+
+.note-action-btn:hover {
+    border-color: var(--parchment-400);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+}
+
+.note-action-btn:active {
+    transform: translateY(0);
+}
+
+.note-action-btn.danger:hover {
+    border-color: var(--danger);
+    color: var(--danger);
+    background: var(--danger-light);
+}
+
+.note-action-btn svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* Body markdown */
+.note-view-body {
+    margin-top: 1.5rem;
+}
+
+/* Empty body state */
+.note-view-empty-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 3rem;
+    color: var(--text-muted);
+    font-style: italic;
+    text-align: center;
+    border: 1px dashed var(--border-light);
+    border-radius: var(--radius-lg);
+    background: var(--parchment-50);
+}
+
+.note-view-empty-body svg {
+    width: 28px;
+    height: 28px;
+    opacity: 0.5;
+}
+
+.note-view-empty-body p {
+    font-size: 0.92rem;
+    max-width: 300px;
+}
+
+/* 404 */
+.note-not-found {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem 2rem;
+    text-align: center;
+}
+
+.note-not-found-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--parchment-200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.note-not-found-icon svg {
+    width: 34px;
+    height: 34px;
+}
+
+.note-not-found h2 {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--ink-800);
+    margin-bottom: 0.5rem;
+}
+
+.note-not-found p {
+    color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+    .note-view {
+        padding: 1.5rem 1rem 6rem;
+    }
+
+    .note-view-title {
+        font-size: 1.8rem;
+    }
+
+    .note-view-meta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .note-view-actions {
+        margin-left: 0;
+    }
+}

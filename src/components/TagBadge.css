@@ -1,0 +1,68 @@
+/* ═══════════════════════════════════════════
+   Tag Badge
+   ═══════════════════════════════════════════ */
+.tag-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+    transition: all var(--duration-fast);
+    white-space: nowrap;
+    border: 1px solid transparent;
+}
+
+.tag-badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.tag-badge-small {
+    font-size: 0.7rem;
+    padding: 2px 8px;
+}
+
+.tag-badge-small .tag-badge-dot {
+    width: 5px;
+    height: 5px;
+}
+
+.tag-badge-clickable {
+    cursor: pointer;
+}
+
+.tag-badge-clickable:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-sm);
+}
+
+.tag-badge-removable {
+    padding-right: 6px;
+}
+
+.tag-badge-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    line-height: 1;
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.1);
+    color: inherit;
+    opacity: 0.6;
+    transition: all var(--duration-fast);
+}
+
+.tag-badge-remove:hover {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.2);
+}

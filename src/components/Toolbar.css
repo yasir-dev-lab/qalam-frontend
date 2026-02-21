@@ -1,0 +1,281 @@
+/* ═══════════════════════════════════════════
+   Floating Capsule Toolbar
+   ═══════════════════════════════════════════ */
+.toolbar-wrapper {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    animation: toolbarEnter 0.6s var(--ease-out-expo) 0.3s both;
+}
+
+@keyframes toolbarEnter {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(40px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+}
+
+.toolbar-capsule {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 8px;
+    background: var(--ink-800);
+    border-radius: var(--radius-pill);
+    box-shadow:
+        var(--shadow-xl),
+        0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+        0 -1px 0 0 rgba(255, 255, 255, 0.04) inset;
+    backdrop-filter: blur(20px);
+    transition: transform var(--duration-normal) var(--ease-spring),
+        box-shadow var(--duration-normal);
+}
+
+.toolbar-capsule:hover {
+    transform: scale(1.02);
+    box-shadow:
+        var(--shadow-xl),
+        var(--shadow-glow),
+        0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+}
+
+.toolbar-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: var(--parchment-200);
+    background: transparent;
+    transition: all var(--duration-fast) var(--ease-out-expo);
+    position: relative;
+    overflow: hidden;
+}
+
+.toolbar-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--accent-primary);
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all var(--duration-normal) var(--ease-out-expo);
+}
+
+.toolbar-btn:hover {
+    color: #fff;
+}
+
+.toolbar-btn:hover::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.toolbar-btn:active::before {
+    transform: scale(0.9);
+}
+
+.toolbar-btn svg {
+    position: relative;
+    z-index: 1;
+    width: 20px;
+    height: 20px;
+    transition: transform var(--duration-fast) var(--ease-spring);
+}
+
+.toolbar-btn:hover svg {
+    transform: scale(1.1);
+}
+
+.toolbar-btn.active {
+    color: #fff;
+}
+
+.toolbar-btn.active::before {
+    opacity: 1;
+    transform: scale(1);
+    background: var(--accent-primary);
+}
+
+/* Divider between groups */
+.toolbar-divider {
+    width: 1px;
+    height: 24px;
+    background: var(--ink-600);
+    margin: 0 4px;
+    border-radius: 1px;
+    flex-shrink: 0;
+}
+
+/* Special "New Note" button */
+.toolbar-btn-primary {
+    width: auto;
+    min-width: 44px;
+    padding: 0 16px;
+    border-radius: var(--radius-pill);
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.toolbar-btn-primary::before {
+    border-radius: var(--radius-pill);
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-warm));
+    opacity: 1;
+    transform: scale(1);
+}
+
+.toolbar-btn-primary:hover::before {
+    background: linear-gradient(135deg, var(--accent-warm), var(--accent-light));
+}
+
+.toolbar-btn-primary svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ── Markdown Toolbar (editor mode) ── */
+.toolbar-editor {
+    gap: 2px;
+    padding: 5px 6px;
+}
+
+.toolbar-md-btn {
+    width: 38px;
+    height: 38px;
+}
+
+.toolbar-md-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.toolbar-md-btn::before {
+    border-radius: 50%;
+}
+
+/* ── Tooltip ── */
+.toolbar-btn-wrap {
+    position: relative;
+}
+
+.toolbar-tooltip {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    padding: 4px 10px;
+    background: var(--ink-900);
+    color: var(--parchment-100);
+    font-size: 0.72rem;
+    font-family: var(--font-body);
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: all var(--duration-fast) var(--ease-out-expo);
+    box-shadow: var(--shadow-md);
+}
+
+.toolbar-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: var(--ink-900);
+}
+
+.toolbar-btn-wrap:hover .toolbar-tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .toolbar-editor {
+        gap: 1px;
+        padding: 4px 5px;
+        max-width: calc(100vw - 32px);
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .toolbar-editor::-webkit-scrollbar {
+        display: none;
+    }
+
+    .toolbar-md-btn {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+    }
+
+    .toolbar-md-btn svg {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .toolbar-wrapper {
+        bottom: 16px;
+        max-width: calc(100vw - 24px);
+    }
+
+    .toolbar-capsule {
+        padding: 5px 6px;
+        gap: 2px;
+    }
+
+    .toolbar-btn {
+        width: 38px;
+        height: 38px;
+    }
+
+    .toolbar-btn-primary {
+        padding: 0 12px;
+        font-size: 0.78rem;
+    }
+
+    .toolbar-btn-primary .btn-label {
+        display: none;
+    }
+
+    /* Markdown toolbar on small screens */
+    .toolbar-editor .toolbar-md-btn {
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+    }
+
+    .toolbar-editor .toolbar-md-btn svg {
+        width: 13px;
+        height: 13px;
+    }
+
+    .toolbar-editor .toolbar-divider {
+        display: none;
+    }
+
+    /* Tooltips hidden on touch */
+    .toolbar-tooltip {
+        display: none;
+    }
+}
